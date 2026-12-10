@@ -2,7 +2,7 @@
 
 See where people click and how far they scroll on your website, without handing their visits to anyone else. It runs on your own free Cloudflare account.
 
-![The click map, with made-up data](docs/map.jpg)
+![The click map, with made-up data](docs/dashboard-clicks.jpg)
 
 > Status: early. Maps, stuck clicks, replays, country and state, browser and system, sources and goals have run on one live personal site since December 2026.
 
