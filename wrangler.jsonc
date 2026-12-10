@@ -1,0 +1,37 @@
+{
+  "name": "quietmap",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-30",
+
+  // The Worker decides who may see each file, so it runs before any file is served.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/*", "!/t.js"],
+    "html_handling": "none"
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "quietmap",
+      // Replace with the id that "npm run db:create" prints.
+      "database_id": "REPLACE-WITH-YOUR-D1-ID"
+    }
+  ],
+
+  "vars": {
+    // The sites allowed to send data, comma separated, no trailing slash.
+    "ALLOWED_ORIGINS": "https://YOUR-SITE.example",
+    "RETENTION_DAYS": "90",
+    "REC_RETENTION_DAYS": "30",
+    "DAILY_LIMIT": "10000"
+  },
+
+  "ratelimits": [
+    { "name": "COLLECT_LIMIT", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } },
+    { "name": "LOGIN_LIMIT", "namespace_id": "1002", "simple": { "limit": 120, "period": 60 } }
+  ],
+
+  "triggers": { "crons": ["17 3 * * *"] }
+}

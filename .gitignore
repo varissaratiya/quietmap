@@ -1,0 +1,6 @@
+.wrangler/
+node_modules/
+.dev.vars
+.claude/
+.DS_Store
+wrangler.local.jsonc

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Your private click and scroll maps.">
+  <title>quietmap</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/vendor/rrweb-replay.css">
+</head>
+<body>
+  <header class="bar wrap">
+    <h1>quietmap</h1>
+    <p class="note">Only you can see this</p>
+  </header>
+
+  <nav class="wrap tabs" aria-label="Sections">
+    <span class="seg">
+      <label><input type="radio" name="tab" value="overview" checked><span>Overview</span></label>
+      <label><input type="radio" name="tab" value="maps"><span>Maps</span></label>
+      <label><input type="radio" name="tab" value="replays"><span>Replays</span></label>
+    </span>
+  </nav>
+
+  <main class="wrap">
+    <noscript><p>This page needs JavaScript.</p></noscript>
+
+    <section id="tab-overview">
+      <div class="controls">
+        <label class="field">Period
+          <select id="overviewDays">
+            <option value="7">Last 7 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="90">Last 90 days</option>
+          </select>
+        </label>
+      </div>
+      <div id="overviewMessage" class="message" role="status">Loading…</div>
+      <div id="overviewBody" hidden>
+        <p id="lead" class="lead" aria-live="polite"></p>
+        <ul id="overviewFacts" class="facts" aria-live="polite"></ul>
+        <h2>Visits per day</h2>
+        <p id="chartNote" class="note" hidden></p>
+        <div id="chart" class="chart" role="img"></div>
+        <div id="chartAxis" class="axis"></div>
+        <details>
+          <summary>Show as a table</summary>
+          <table><caption class="visually-hidden">Visits per day</caption>
+            <thead><tr><th scope="col">Day</th><th scope="col">Visits</th></tr></thead>
+            <tbody id="chartRows"></tbody></table>
+        </details>
+        <div class="pair">
+          <div>
+            <h2>Where people got stuck</h2>
+            <p class="note">Rage clicks are bursts of clicks in one spot. Dead clicks do nothing.</p>
+            <p id="stuckNone" class="message" hidden>Nothing yet. That is good news.</p>
+            <table id="stuckTable">
+              <thead><tr><th scope="col">Page</th><th scope="col">Rage clicks</th><th scope="col">Dead clicks</th></tr></thead>
+              <tbody id="stuckRows"></tbody>
+            </table>
+          </div>
+          <div id="latestBox" hidden>
+            <h2>Latest recorded visits</h2>
+            <ul id="latest" class="latest"></ul>
+          </div>
+        </div>
+        <div class="pair">
+          <div>
+            <h2>Where visits came from</h2>
+            <p id="sourcesNone" class="note" hidden>Nothing recorded yet. Newer visits will show here.</p>
+            <table id="sourcesTable">
+              <thead><tr><th scope="col">Source</th><th scope="col">Campaign</th><th scope="col">Visits</th></tr></thead>
+              <tbody id="sourcesRows"></tbody>
+            </table>
+          </div>
+          <div>
+            <h2>Goals</h2>
+            <p id="goalsNone" class="note" hidden>No goals yet. Add <code>data-qm-goal="book"</code> to a link or button to count its clicks.</p>
+            <table id="goalsTable">
+              <thead><tr><th scope="col">Goal</th><th scope="col">Clicks</th></tr></thead>
+              <tbody id="goalsRows"></tbody>
+            </table>
+          </div>
+        </div>
+        <h2>Who visits</h2>
+        <div id="who" class="trio"></div>
+      </div>
+    </section>
+
+    <section id="tab-replays" hidden>
+      <div class="controls">
+        <label class="field">Period
+          <select id="replayDays">
+            <option value="7" selected>Last 7 days</option>
+            <option value="30">Last 30 days</option>
+          </select>
+        </label>
+      </div>
+      <div id="replayMessage" class="message" role="status">Loading…</div>
+      <table id="sessionTable" hidden>
+        <caption class="visually-hidden">Recorded visits, newest first</caption>
+        <thead><tr><th scope="col">Visit</th><th scope="col">Screen</th><th scope="col">Browser</th><th scope="col">Country</th><th scope="col">Page</th><th scope="col">Length</th></tr></thead>
+        <tbody id="sessionRows"></tbody>
+      </table>
+      <div id="playerBox" hidden>
+        <h2 id="playerTitle"></h2>
+        <div id="player" class="player"></div>
+        <div class="deck">
+          <button id="play" type="button" class="button">Pause</button>
+          <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Position in the visit">
+          <output id="clock">0:00</output>
+          <label class="field inline">Speed
+            <select id="speed"><option value="1">1x</option><option value="2" selected>2x</option><option value="4">4x</option></select>
+          </label>
+          <label class="check"><input id="quiet" type="checkbox" checked> Skip quiet parts</label>
+        </div>
+        <p class="note">Typed text is hidden. Pictures stored inside the page are left out.</p>
+      </div>
+    </section>
+
+    <div id="tab-maps" hidden>
+    <form id="controls" class="controls" hidden>
+      <label class="field grow">Page
+        <select name="path"></select>
+      </label>
+      <fieldset class="field">
+        <legend>Screen</legend>
+        <span class="seg">
+          <label><input type="radio" name="device" value="desktop" checked><span>Desktop</span></label>
+          <label><input type="radio" name="device" value="phone"><span>Phone</span></label>
+        </span>
+      </fieldset>
+      <fieldset class="field">
+        <legend>Map</legend>
+        <span class="seg">
+          <label><input type="radio" name="view" value="clicks" checked><span>Clicks</span></label>
+          <label><input type="radio" name="view" value="scroll"><span>Scroll</span></label>
+          <label><input type="radio" name="view" value="stuck"><span>Stuck</span></label>
+        </span>
+      </fieldset>
+      <label class="field">Layout
+        <select name="layout">
+          <option value="centred">Centred column</option>
+          <option value="fluid">Stretches to fit</option>
+        </select>
+      </label>
+      <label class="field">Period
+        <select name="days">
+          <option value="7">Last 7 days</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="90">Last 90 days</option>
+        </select>
+      </label>
+    </form>
+
+    <div id="message" class="message" role="status">Loading your pages…</div>
+
+    <section id="result" hidden>
+      <div class="summary">
+        <ul id="facts" class="facts" aria-live="polite"></ul>
+        <label class="button">
+          <span id="shotLabel">Add screenshot</span>
+          <input id="shot" type="file" accept="image/*" class="visually-hidden">
+        </label>
+      </div>
+      <p id="shotHint" class="note"></p>
+
+      <div id="stage" class="stage">
+        <canvas id="heat" role="img"></canvas>
+        <div id="bands" class="bands"></div>
+      </div>
+
+      <div id="legend" class="legend">
+        <span id="low">Fewer</span>
+        <span class="ramp" aria-hidden="true"></span>
+        <span id="high">More</span>
+      </div>
+
+      <details>
+        <summary>Show as a table</summary>
+        <table>
+          <caption id="caption" class="visually-hidden"></caption>
+          <thead><tr><th scope="col">Part of the page</th><th scope="col" id="column"></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </details>
+    </section>
+    </div>
+  </main>
+
+  <script src="/vendor/rrweb-replay.min.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/extra.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# For your own computer only. Online, use: npx wrangler secret put VIEW_PASSWORD
+VIEW_PASSWORD=local-test-only-password
+DEMO=on
