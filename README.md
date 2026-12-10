@@ -51,6 +51,20 @@ If you fork this and add city, you take on that risk and the notice that goes wi
 
 If your database was made before this was added, run `migrations/001-country.sql`, `migrations/002-region.sql` and `migrations/003-sources-goals.sql` once (see "Put it online"). Earlier visits show their country as "Unknown".
 
+## Pick your colours
+
+The dashboard ships with three colour themes: **Ember** (warm amber, the default), **Crimson** (red) and **Violet** (purple). Each is one small file in `public/themes/`.
+
+To switch, open `public/index.html` and change one word:
+
+```html
+<link rel="stylesheet" href="/themes/ember.css" id="theme">
+```
+
+Use `ember`, `crimson` or `violet`. Redeploy and you are done.
+
+**Using Claude Code?** Open this folder in it and say "set up my colours". A `CLAUDE.md` tells it how to switch themes or make a new one from any colour you like, and to check that the text stays readable.
+
 ## What the dashboard looks like
 
 Everything below is made-up data from `demo.sql`, on a page called `/example`.

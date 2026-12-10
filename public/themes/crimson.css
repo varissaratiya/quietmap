@@ -1,0 +1,13 @@
+/* Crimson: red.
+   Light to deep: heat-1 is the faintest click, heat-3 the heaviest. Keep all three as 6-digit hex. */
+:root {
+  --accent: #ff7b7b;
+  --on-accent: #1a0a0a;
+  --heat-1: #f9b4a8;
+  --heat-2: #e5484d;
+  --heat-3: #8f1d2c;
+  --glow: 229, 72, 77;
+}
+@media (prefers-color-scheme: light) {
+  :root { --accent: #b3262e; --on-accent: #ffffff; }
+}

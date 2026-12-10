@@ -1,0 +1,13 @@
+/* Ember: warm amber and orange. The default.
+   Light to deep: heat-1 is the faintest click, heat-3 the heaviest. Keep all three as 6-digit hex. */
+:root {
+  --accent: #f0b25a;
+  --on-accent: #17120a;
+  --heat-1: #f6c870;
+  --heat-2: #e8793a;
+  --heat-3: #a3201c;
+  --glow: 240, 178, 90;
+}
+@media (prefers-color-scheme: light) {
+  :root { --accent: #9a4f0a; --on-accent: #ffffff; }
+}

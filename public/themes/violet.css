@@ -1,0 +1,13 @@
+/* Violet: purple.
+   Light to deep: heat-1 is the faintest click, heat-3 the heaviest. Keep all three as 6-digit hex. */
+:root {
+  --accent: #b79cff;
+  --on-accent: #120a1f;
+  --heat-1: #c9b6fb;
+  --heat-2: #8b5cf6;
+  --heat-3: #3b1d8f;
+  --glow: 139, 92, 246;
+}
+@media (prefers-color-scheme: light) {
+  :root { --accent: #6d3fd1; --on-accent: #ffffff; }
+}
