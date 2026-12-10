@@ -78,21 +78,34 @@
     if (data.topPage) lead.push(`Most visited: ${pageName(data.topPage.path)}.`);
     $('lead').textContent = lead.join(' ');
 
-    // Zero is not news: only say what there is.
-    const facts = [plural(data.clicks, 'click')];
-    facts.push(total && !phone ? 'All visits on a computer' : `${phone}% of visits on a phone`);
+    // Zero is not news: only say what there is. Each fact is a [big value, small label] pair.
+    const stat = (n, word) => [n.toLocaleString('en'), n === 1 ? word : `${word}s`];
+    const facts = [stat(data.clicks, 'click')];
+    facts.push(total && !phone ? ['Computer', 'all visits'] : [`${phone}%`, 'on a phone', false, phone]);
     const known = (data.countries || []).reduce((n, c) => n + c.visits, 0);
     if (known) {
       const [first, second] = data.countries;
       const share = Math.round((first.visits / known) * 100);
       const inside = (data.regions || []).find((r) => r.country === first.country);
       const area = inside && inside.visits > 1 ? `, mainly ${inside.region}` : '';
-      facts.push(second ? `Mostly from ${countryName(first.country)}${area} (${share}%)` : `All from ${countryName(first.country)}${area}`);
+      facts.push([countryName(first.country), second ? `${share}% of visits${area}` : `all visits${area}`, true, share]);
     }
-    if (data.rage) facts.push(plural(data.rage, 'rage click'));
-    if (data.dead) facts.push(plural(data.dead, 'dead click'));
-    if (data.recorded) facts.push(plural(data.recorded, 'recorded visit'));
-    $('overviewFacts').replaceChildren(...facts.map((f) => el('li', f)));
+    if (data.rage) facts.push(stat(data.rage, 'rage click'));
+    if (data.dead) facts.push(stat(data.dead, 'dead click'));
+    if (data.recorded) facts.push(stat(data.recorded, 'recorded visit'));
+    $('overviewFacts').replaceChildren(...facts.map(([value, label, wide, pct]) => {
+      const li = el('li');
+      if (wide) li.className = 'wide';
+      li.append(el('b', value), el('span', label));
+      if (pct !== undefined) {
+        const viz = el('i');
+        viz.className = 'share';
+        viz.style.setProperty('--p', `${Math.max(0, Math.min(100, pct))}`);
+        viz.setAttribute('aria-hidden', 'true');
+        li.append(viz);
+      }
+      return li;
+    }));
 
     drawChart(data.days, days);
     drawStuck(data.stuck);
@@ -121,6 +134,7 @@
       const bar = el('i');
       bar.style.height = `${Math.max(d.visits ? 3 : 1, (d.visits / peak) * 100)}%`;
       bar.title = `${when(d.day)}: ${plural(d.visits, 'visit')}`;
+      if (d === top) bar.dataset.peak = '';
       return bar;
     }));
     $('chartAxis').replaceChildren(el('span', when(series[0].day)), el('span', `Busiest: ${when(top.day)}, ${plural(peak, 'visit')}`), el('span', when(series[series.length - 1].day)));
@@ -155,8 +169,10 @@
   function drawSources(rows) {
     $('sourcesNone').hidden = rows.length > 0;
     $('sourcesTable').hidden = !rows.length;
+    const topSource = Math.max(1, ...rows.map((r) => r.visits));
     $('sourcesRows').replaceChildren(...rows.map((r) => {
       const row = el('tr');
+      row.style.setProperty('--w', `${Math.round((r.visits / topSource) * 100)}%`);
       row.append(el('td', r.source), el('td', r.cmp || ''), el('td', String(r.visits)));
       return row;
     }));
@@ -165,8 +181,10 @@
   function drawGoals(rows) {
     $('goalsNone').hidden = rows.length > 0;
     $('goalsTable').hidden = !rows.length;
+    const topGoal = Math.max(1, ...rows.map((r) => r.clicks));
     $('goalsRows').replaceChildren(...rows.map((r) => {
       const row = el('tr');
+      row.style.setProperty('--w', `${Math.round((r.clicks / topGoal) * 100)}%`);
       row.append(el('td', r.name), el('td', String(r.clicks)));
       return row;
     }));
@@ -293,6 +311,9 @@
     $('player').replaceChildren();
     $('playerBox').hidden = true;
   }
+
+  $('closePlayer').addEventListener('click', stopPlayer);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('playerBox').hidden) stopPlayer(); });
 
   async function watch(session) {
     stopPlayer();

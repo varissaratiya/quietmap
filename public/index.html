@@ -12,7 +12,7 @@
 </head>
 <body>
   <header class="bar wrap">
-    <h1>quietmap</h1>
+    <h1><span class="mark" aria-hidden="true"></span>quietmap</h1>
     <p class="note">Only you can see this</p>
   </header>
 
@@ -41,6 +41,7 @@
       <div id="overviewBody" hidden>
         <p id="lead" class="lead" aria-live="polite"></p>
         <ul id="overviewFacts" class="facts" aria-live="polite"></ul>
+        <div class="panel">
         <h2>Visits per day</h2>
         <p id="chartNote" class="note" hidden></p>
         <div id="chart" class="chart" role="img"></div>
@@ -51,6 +52,7 @@
             <thead><tr><th scope="col">Day</th><th scope="col">Visits</th></tr></thead>
             <tbody id="chartRows"></tbody></table>
         </details>
+        </div>
         <div class="pair">
           <div>
             <h2>Where people got stuck</h2>
@@ -105,7 +107,7 @@
         <tbody id="sessionRows"></tbody>
       </table>
       <div id="playerBox" hidden>
-        <h2 id="playerTitle"></h2>
+        <div class="sheet-head"><h2 id="playerTitle"></h2><button id="closePlayer" type="button" class="button" aria-label="Close this visit">Close</button></div>
         <div id="player" class="player"></div>
         <div class="deck">
           <button id="play" type="button" class="button">Pause</button>

@@ -1,5 +1,5 @@
 .wrangler/
-node_modules/
+node_modules
 .dev.vars
 .claude/
 .DS_Store

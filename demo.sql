@@ -6,7 +6,7 @@ DELETE FROM events WHERE path = '/example';
 WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 600),
 spot(s, x, y) AS (VALUES (0, 0.30, 0.09), (1, 0.30, 0.09), (2, 0.70, 0.03), (3, 0.50, 0.42), (4, 0.35, 0.78))
 INSERT INTO events (day, path, device, kind, x, y, page_w, page_h)
-SELECT date('now', '-' || (i % 14) || ' day'), '/example',
+SELECT date('now', '-' || ((abs(random()) % 14) * (abs(random()) % 14) / 14) || ' day'), '/example',
        CASE WHEN i <= 300 THEN 'desktop' ELSE 'phone' END,
        'click',
        min(1, max(0, spot.x + (abs(random()) % 100 - 50) / 700.0)),
@@ -18,7 +18,7 @@ FROM n JOIN spot ON spot.s = i % 5;
 -- 200 visits per screen type; most stop part of the way down.
 WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 400)
 INSERT INTO events (day, path, device, kind, x, y, page_w, page_h)
-SELECT date('now', '-' || (i % 14) || ' day'), '/example',
+SELECT date('now', '-' || ((abs(random()) % 14) * (abs(random()) % 14) / 14) || ' day'), '/example',
        CASE WHEN i <= 200 THEN 'desktop' ELSE 'phone' END,
        'scroll', 0,
        min(1, 0.25 + (abs(random()) % 100) * (abs(random()) % 100) / 9000.0),
